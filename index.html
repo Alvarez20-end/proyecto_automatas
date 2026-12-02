@@ -1,4 +1,40 @@
-<textarea id="php" rows="15" cols="60" placeholder="Código PHP"></textarea>
-<button id="btnTranspilar">Transpilar</button>
-<textarea id="js" rows="15" cols="60" readonly placeholder="Código JS"></textarea>
-<script src="bundle.js"></script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transpilador PHP a JavaScript</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>YUKA</h1>
+    <p>Convierte código PHP a JavaScript</p>
+  </header>
+
+  <main class="espacio">
+    <section class="panel panel-php">
+      <div class="panel-cabecera"><strong>PHP</strong><span>Entrada</span></div>
+      <textarea id="php" spellcheck="false" placeholder="Código PHP"></textarea>
+    </section>
+
+    <div class="acciones">
+      <button id="btnTranspilar" type="button">Transpilar</button>
+      <button id="btnCopiar" class="secundario" type="button">Copiar JS</button>
+    </div>
+
+    <section class="panel panel-js">
+      <div class="panel-cabecera"><strong>JavaScript</strong><span>Resultado</span></div>
+      <textarea id="js" spellcheck="false" readonly placeholder="Código JS"></textarea>
+    </section>
+  </main>
+
+  <script src="bundle.js"></script>
+  <script>
+    document.getElementById('btnCopiar').addEventListener('click', function () {
+      var salida = document.getElementById('js');
+      if (salida.value) navigator.clipboard.writeText(salida.value);
+    });
+  </script>
+</body>
+</html>
